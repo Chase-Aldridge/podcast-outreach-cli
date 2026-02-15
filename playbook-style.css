@@ -26,6 +26,10 @@ h3 {
   margin-top: 24px;
 }
 
+p {
+  margin-bottom: 12px;
+}
+
 code {
   font-family: "SF Mono", "Fira Code", "Consolas", monospace;
   font-size: 12.5px;
@@ -42,6 +46,7 @@ pre {
   overflow-x: auto;
   font-size: 12px;
   line-height: 1.5;
+  page-break-inside: avoid;
 }
 
 pre code {
@@ -49,24 +54,40 @@ pre code {
   padding: 0;
 }
 
+ul, ol {
+  margin-top: 8px;
+  margin-bottom: 12px;
+  padding-left: 24px;
+}
+
+li {
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
 table {
   border-collapse: collapse;
   width: 100%;
   margin: 16px 0;
-  font-size: 13px;
+  font-size: 12.5px;
+  page-break-inside: avoid;
+  table-layout: auto;
 }
 
 th {
   background: #f0f0f0;
   font-weight: 600;
   text-align: left;
-  padding: 8px 12px;
+  padding: 8px 10px;
   border: 1px solid #ddd;
+  white-space: nowrap;
 }
 
 td {
-  padding: 8px 12px;
+  padding: 8px 10px;
   border: 1px solid #ddd;
+  vertical-align: top;
+  word-wrap: break-word;
 }
 
 tr:nth-child(even) {
@@ -80,6 +101,7 @@ blockquote {
   background: #f9f9f9;
   font-style: italic;
   color: #444;
+  page-break-inside: avoid;
 }
 
 hr {

@@ -48,6 +48,7 @@ You need accounts on four services. All of them have free tiers that are more th
 You also need the **Bun** JavaScript runtime installed on your machine.
 
 **Estimated costs:**
+
 - Startup: $0 (all free tiers)
 - Ongoing: $5-15/month in API usage depending on volume
 - The biggest cost is Anthropic API calls (~$0.01 each). Monitoring 20 podcasts with ~5 new episodes per week costs roughly $2-5/month.
@@ -98,6 +99,7 @@ YOUTUBE_API_KEY=your-youtube-api-key  # Optional
 ```
 
 Where to find each key:
+
 - **Supabase**: Project Settings > API > Project URL and `anon` key
 - **Anthropic**: console.anthropic.com > API Keys
 - **Exa**: dashboard.exa.ai > API Keys
@@ -166,6 +168,7 @@ You should see "Success. No rows returned" for each statement.
 ### Get Your API Keys
 
 In the Supabase dashboard:
+
 1. Go to **Settings** (gear icon) > **API**
 2. Copy the **Project URL** (this is `PODCAST_OUTREACH_SUPABASE_URL`)
 3. Copy the **anon public** key (this is `PODCAST_OUTREACH_SUPABASE_KEY`)
@@ -387,6 +390,7 @@ Add this line (adjust the path to where you cloned the repo):
 ### What the Cycle Looks Like
 
 Every 6 hours, the monitor command:
+
 1. Checks which podcasts are due (based on their `check_interval_hours` setting)
 2. Fetches new episodes from RSS feeds or YouTube
 3. Runs AI guest extraction on new episodes
@@ -475,6 +479,7 @@ Podcast Outreach Pipeline
 ### After They Connect
 
 Once someone accepts your connection:
+
 1. **Wait 1-2 days.** Do not message them immediately.
 2. **Engage with their content.** Like or comment on a recent post.
 3. **Send a follow-up message** that continues the conversation naturally. Reference the episode again or ask a thoughtful question about their work.
@@ -503,6 +508,7 @@ Costs scale linearly with the number of podcasts you track and episodes processe
 ### "Missing PODCAST_OUTREACH_SUPABASE_URL"
 
 Your `.env` file is not being loaded. Check:
+
 - The `.env` file exists in the project root directory
 - Variable names match exactly (case-sensitive)
 - No extra spaces around the `=` sign
@@ -522,6 +528,7 @@ Occasionally Claude returns a response that does not parse cleanly. This is rare
 ### RSS Feed Not Found
 
 Not all podcasts expose their RSS feeds publicly. Try:
+
 - Look for an RSS icon on the podcast's website
 - Check the page source for `<link rel="alternate" type="application/rss+xml">`
 - Search Google for `"podcast name" RSS feed`
@@ -530,6 +537,7 @@ Not all podcasts expose their RSS feeds publicly. Try:
 ### Guest Extraction Low Confidence
 
 If guests are being extracted with low confidence scores (under 50), the episode titles may not follow standard naming conventions. You can:
+
 - Check the extracted guest list: `podcast-outreach guests`
 - The system requires a confidence score of 30+ to create a guest entry
 - Solo episodes, news roundups, and Q&A episodes are automatically filtered out
