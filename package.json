@@ -1,0 +1,31 @@
+{
+  "name": "podcast-outreach-cli",
+  "version": "1.0.0",
+  "description": "Monitor niche podcasts, extract guests, enrich with LinkedIn, draft personalized outreach messages",
+  "type": "module",
+  "main": "src/index.ts",
+  "bin": {
+    "podcast-outreach": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "migrate": "bun run src/db/migrate.sql"
+  },
+  "keywords": ["podcast", "outreach", "linkedin", "networking", "cli"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.0",
+    "@supabase/supabase-js": "^2.47.0",
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.7",
+    "chalk": "^5.4.1",
+    "ora": "^8.1.1",
+    "rss-parser": "^3.13.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.3"
+  }
+}
